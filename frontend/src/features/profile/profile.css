@@ -1,0 +1,784 @@
+
+/* --- SCOPING VARIABLES --- */
+/* We use the ID to define variables locally, not globally in :root */
+#profile-page {
+  /* BACKGROUNDS */
+  --bg-app: #050505;
+  /* Deepest Black */
+  --bg-card: #0F0F0F;
+  /* Matte Black Card */
+  --bg-card-hover: #141414;
+  /* Slightly lighter on hover */
+
+  /* BORDERS */
+  --border: #262626;
+  --border-light: #404040;
+
+  /* TEXT */
+  --txt-head: #FFFFFF;
+  --txt-body: #D4D4D4;
+  --txt-dim: #737373;
+
+  /* ACCENT: LUXURY GOLD */
+  --gold: #EAB308;
+  --gold-glow: rgba(234, 179, 8, 0.4);
+  --gold-dim: rgba(234, 179, 8, 0.1);
+
+  --radius: 16px;
+  --easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#profile-page * {
+  box-sizing: border-box;
+}
+
+#profile-page.profile-page {
+  background-color: var(--bg-app);
+  color: var(--txt-body);
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+}
+
+#profile-page .profile-center {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+}
+
+#profile-page .gold-loader {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- LAYOUT WRAPPER --- */
+#profile-page .layout-wrapper {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* --- SIDEBAR --- */
+#profile-page .sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Allows stacking Nav + Card */
+  gap: 16px;
+  /* Gap between Back Button and ID Card */
+}
+
+/* NEW: Back Button Styling */
+#profile-page .sidebar-nav {
+  width: 100%;
+}
+
+#profile-page .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--txt-dim);
+  text-decoration: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  padding: 8px 0;
+  transition: color 0.2s, transform 0.2s;
+  justify-content: center;
+  border: 1px solid #474c1a;
+  border-radius: 10px;
+}
+
+#profile-page .back-link:hover {
+  color: var(--gold);
+  transform: translateX(-4px);
+}
+
+/* Updated ID Card to take remaining height minus button */
+#profile-page .id-card {
+  flex: 1;
+  /* Takes remaining space */
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow-y: auto;
+  transition: border-color 0.3s;
+}
+
+/* Avatar - Professional & Clean */
+#profile-page .avatar-container {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  padding: 4px;
+  border: 1px solid var(--border);
+  margin: 5px auto;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent);
+}
+
+#profile-page .avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.5s var(--easing);
+}
+
+#profile-page .id-card:hover .avatar-img {
+  transform: scale(1.05);
+}
+
+#profile-page .user-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--txt-head);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.02em;
+}
+
+#profile-page .user-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--gold);
+  background: var(--gold-dim);
+  padding: 6px 12px;
+  border-radius: 100px;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#profile-page .divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+
+/* Contact Links */
+#profile-page .contact-links {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#profile-page .contact-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--txt-dim);
+  transition: 0.2s;
+  border: 1px solid transparent;
+}
+
+#profile-page .contact-row:hover {
+  background: var(--bg-card-hover);
+  color: var(--txt-head);
+  border-color: var(--border);
+}
+
+#profile-page .icon-wrapper {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  opacity: 0.8;
+}
+
+#profile-page .link-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Stats */
+#profile-page .stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  gap: 16px;
+  margin: 32px 0;
+}
+
+#profile-page .stat-cell {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid transparent;
+  transition: 0.3s;
+}
+
+#profile-page .stat-cell:hover {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#profile-page .stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--txt-head);
+  display: block;
+}
+
+#profile-page .stat-label {
+  font-size: 0.7rem;
+  color: var(--txt-dim);
+  text-transform: uppercase;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+
+/* Resume Button */
+#profile-page .resume-btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 16px;
+  background: var(--gold);
+  color: black;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  font-size: 0.9rem;
+}
+
+#profile-page .resume-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px var(--gold-glow);
+}
+
+/* --- CONTENT AREA (Grid) --- */
+#profile-page .content-area {
+  flex: 1;
+  overflow-y: auto;
+  /* Main Scroll */
+  padding-right: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* 4 Columns */
+  gap: 24px;
+  grid-auto-flow: row dense;
+}
+
+/* --- BENTO CARD BASE --- */
+#profile-page .content-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  /* Key to fixing overflow: Let height adapt */
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+#profile-page .content-card:hover {
+  border-color: var(--border-light);
+  transform: translateY(-2px);
+  background: var(--bg-card-hover);
+}
+
+#profile-page .full-width {
+  grid-column: span 4;
+}
+
+#profile-page .span-2 {
+  grid-column: span 2;
+}
+
+#profile-page .tall-card {
+  grid-row: span 2;
+}
+
+/* Header inside cards */
+#profile-page .card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+#profile-page .accent-icon {
+  color: var(--gold);
+}
+
+#profile-page .card-header h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--txt-dim);
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+#profile-page .card-header-id {
+  color: var(--txt-dim);
+  margin-left: auto;
+  font-family: 'Space Grotesk';
+}
+
+/* 1. MANIFESTO */
+#profile-page .body-text {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--txt-body);
+  margin-bottom: 16px;
+}
+
+#profile-page .body-highlight {
+  padding: 0.5rem;
+  margin-right: 5px;
+  display: inline-flex;
+  border: 1px solid #000111;
+  background: #251f0e;
+  color: #eab308;
+  font-size: 0.75rem;
+  cursor: text;
+}
+
+#profile-page .body-text:last-child {
+  margin-bottom: 0;
+}
+
+#profile-page .bio-highlight {
+  color: var(--txt-head);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+}
+
+/* 2. TECH STACK */
+#profile-page .tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+#profile-page .tech-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: 0.2s;
+}
+
+#profile-page .tech-item:hover {
+  border-color: var(--border-light);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#profile-page .tech-icon-box {
+  color: var(--gold);
+  background: rgba(255, 255, 255, 0.03);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#profile-page .tech-title {
+  display: block;
+  font-weight: 600;
+  color: var(--txt-head);
+  font-size: 0.95rem;
+}
+
+#profile-page .tech-sub {
+  font-size: 0.75rem;
+  color: var(--txt-dim);
+}
+
+/* 3. EXPERIENCE TIMELINE */
+#profile-page .timeline-container {
+  display: flex;
+  flex-direction: column;
+}
+
+#profile-page .timeline-block {
+  display: flex;
+  gap: 24px;
+  position: relative;
+  padding-bottom: 32px;
+}
+
+#profile-page .timeline-block:last-child {
+  padding-bottom: 0;
+}
+
+#profile-page .timeline-line {
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+#profile-page .timeline-block:last-child .timeline-line {
+  display: none;
+}
+
+#profile-page .timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+  z-index: 2;
+  margin-top: 4px;
+}
+
+#profile-page .timeline-content {
+  flex: 1;
+}
+
+#profile-page .job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+#profile-page .job-role {
+  font-size: 1.1rem;
+  color: var(--txt-head);
+  margin: 0;
+  font-weight: 600;
+}
+
+#profile-page .job-date {
+  font-family: 'JetBrains Mono';
+  font-size: 0.75rem;
+  color: var(--txt-dim);
+}
+
+#profile-page .job-company {
+  color: var(--gold);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+#profile-page .job-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--txt-dim);
+}
+
+/* 4. COL STACK (Skills/Edu grouping) */
+#profile-page .col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  grid-column: span 2;
+}
+
+/* EDUCATION */
+#profile-page .edu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#profile-page .edu-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+#profile-page .edu-item:last-child {
+  border: none;
+  padding-bottom: 0;
+}
+
+#profile-page .edu-year {
+  font-family: 'JetBrains Mono';
+  font-size: 0.75rem;
+  color: var(--gold);
+  padding-top: 4px;
+  width: 50px;
+  flex-shrink: 0;
+}
+
+#profile-page .edu-degree {
+  font-weight: 600;
+  color: var(--txt-head);
+  font-size: 1rem;
+}
+
+#profile-page .edu-school {
+  font-size: 0.85rem;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+#profile-page .edu-desc {
+  font-size: 0.85rem;
+  color: var(--txt-dim);
+  margin-top: 2px;
+}
+
+/* SKILLS */
+#profile-page .skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#profile-page .skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#profile-page .skill-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+#profile-page .skill-num {
+  font-family: 'JetBrains Mono';
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+
+#profile-page .skill-track {
+  width: 100%;
+  height: 6px;
+  background: #222;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#profile-page .skill-fill {
+  height: 100%;
+  background: var(--gold);
+}
+
+/* HOBBIES */
+#profile-page .tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#profile-page .tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 100px;
+  font-size: 0.85rem;
+  color: var(--txt-body);
+  border: 1px solid var(--border);
+  transition: 0.2s;
+}
+
+#profile-page .tag:hover {
+  border-color: var(--gold);
+  color: var(--txt-head);
+}
+
+/* FOCUS */
+#profile-page .focus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#profile-page .focus-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  gap: 15px;
+}
+
+#profile-page .status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--gold);
+}
+
+#profile-page .focus-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+#profile-page .focus-badge {
+  font-size: 0.75rem;
+  color: var(--txt-dim);
+  font-family: 'JetBrains Mono';
+}
+
+/* WORLDVIEW */
+#profile-page .worldview-card {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  background: linear-gradient(90deg, rgba(234, 179, 8, 0.05) 0%, transparent 100%);
+}
+
+#profile-page .quote-mark {
+  font-family: serif;
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.5;
+}
+
+#profile-page .worldview-text {
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--txt-body);
+  margin-top: 10px;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1200px) {
+  #profile-page .layout-wrapper {
+    gap: 24px;
+    padding: 24px;
+  }
+
+  #profile-page .content-area {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #profile-page .full-width,
+  #profile-page .span-2 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 900px) {
+  #profile-page .profile-page {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  #profile-page .layout-wrapper {
+    flex-direction: column;
+    padding: 16px;
+    gap: 24px;
+  }
+
+  #profile-page .sidebar {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  #profile-page .content-area {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  #profile-page .id-card {
+    align-items: flex-start;
+    text-align: left;
+    padding: 24px;
+  }
+
+  #profile-page .profile-header {
+    display: grid;
+    align-items: center;
+    gap: 10px;
+    margin: auto;
+    justify-items: anchor-center;
+  }
+
+  #profile-page .job-role {
+    gap: 5px;
+  }
+
+  #profile-page .job-date {
+    text-align: right;
+  }
+
+  #profile-page .avatar-container {
+    margin: 0;
+    width: 80px;
+    height: 80px;
+  }
+
+  #profile-page .user-role {
+    margin-top: 4px;
+  }
+
+  #profile-page .stats-grid {
+    display: none;
+  }
+
+  /* Hide stats on mobile */
+
+  #profile-page .timeline-block {
+    gap: 16px;
+  }
+
+  #profile-page .timeline-dot {
+    margin-top: 6px;
+  }
+
+  #profile-page.profile-page {
+    height: auto;
+  }
+
+  #profile-page .focus-row {
+    padding: 12px 4px;
+    gap: 10px;
+  }
+}

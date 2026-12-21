@@ -1,45 +1,30 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
+import ProtectedRoute from "./components/ProtectedRoute";
 
-// Public Pages
-import Hero from "./pages/Hero";
-import DeveloperTab from "./pages/DeveloperTab";
-import DesignerTab from "./pages/DesignerTab";
-import BloggerTab from "./pages/BloggerTab";
-import CreatorTab from "./pages/CreatorTab";
-import ProfileTab from "./pages/ProfileTab";
+// Every page is its own chunk, so visitors never download the admin dashboard.
+const HomePage = lazy(() => import("./features/home/HomePage"));
+const DeveloperPage = lazy(() => import("./features/developer/DeveloperPage"));
+const DesignerPage = lazy(() => import("./features/designer/DesignerPage"));
+const BloggerPage = lazy(() => import("./features/blogger/BloggerPage"));
+const CreatorPage = lazy(() => import("./features/creator/CreatorPage"));
+const ProfilePage = lazy(() => import("./features/profile/ProfilePage"));
+const LoginPage = lazy(() => import("./features/auth/LoginPage"));
+const AdminDashboard = lazy(() => import("./features/admin/AdminDashboard"));
 
-// Admin Pages
-import LoginPage from "./pages/LoginPage";
-import AdminDashboard from "./pages/AdminDashboard";
-
-// Auth Guard
-import ProtectedRoute from "./components/ProtectedRoute"; // Adjust path if needed
-
-function App() {
+export default function App() {
   return (
-    <Routes>
-      {/* --- PUBLIC ROUTES --- */}
-      <Route path="/" element={<Hero />} />
-      <Route path="/developer" element={<DeveloperTab />} />
-      <Route path="/designer" element={<DesignerTab />} />
-      <Route path="/blogger" element={<BloggerTab />} />
-      <Route path="/creator" element={<CreatorTab />} />
-      <Route path="/profile" element={<ProfileTab />} />
-
-      {/* --- ADMIN AUTH ROUTES --- */}
-      <Route path="/login" element={<LoginPage />} />
-
-      {/* --- PROTECTED ROUTES --- */}
-      <Route 
-        path="/admin" 
-        element={
-          <ProtectedRoute>
-            <AdminDashboard />
-          </ProtectedRoute>
-        } 
-      />
-    </Routes>
+    <Suspense fallback={null}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/developer" element={<DeveloperPage />} />
+        <Route path="/designer" element={<DesignerPage />} />
+        <Route path="/blogger" element={<BloggerPage />} />
+        <Route path="/creator" element={<CreatorPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+      </Routes>
+    </Suspense>
   );
 }
-
-export default App;

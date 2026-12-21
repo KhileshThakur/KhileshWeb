@@ -1,0 +1,272 @@
+/*
+  PortfolioShell layout: top bar + content viewport + navigation sidebar.
+  Colors come from the theme variables in themes.css.
+  Desktop: sidebar on the right.  Mobile (<=900px): sidebar becomes a bottom tab bar.
+*/
+
+.portfolio {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 50% 50%, #111 0%, #000 100%),
+    linear-gradient(var(--accent-dim) 1px, transparent 1px),
+    linear-gradient(90deg, var(--accent-dim) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: center center;
+  color: var(--text-main);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.portfolio ::-webkit-scrollbar { width: 6px; height: 6px; }
+.portfolio ::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.3); }
+.portfolio ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+.portfolio ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+.portfolio .overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 40%, #000 100%);
+}
+
+.portfolio .content-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 1;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+/* ---------- Main panel ---------- */
+
+.portfolio .main-display {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(5, 5, 5, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5);
+}
+
+.portfolio .top-bar {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid var(--border);
+}
+
+.portfolio .top-bar-extra {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.portfolio .back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.portfolio .back-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+.portfolio .breadcrumbs {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-muted);
+  overflow: auto;
+  scrollbar-width: none;
+}
+.portfolio .breadcrumbs span { color: var(--accent); }
+
+.portfolio .viewport {
+  position: relative;
+  flex: 1;
+  padding: 2rem;
+  overflow-x: hidden;
+}
+
+.portfolio .view-motion { height: 100%; }
+
+.portfolio .status-dots { display: flex; gap: 0.5rem; }
+.portfolio .dot { width: 9px; height: 9px; border-radius: 50%; background: #333; }
+
+/* ---------- Sidebar ---------- */
+
+.portfolio .sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  justify-content: center;
+  gap: 0.75rem;
+  width: var(--sidebar-width);
+  padding-left: 1rem;
+}
+
+.portfolio .sidebar-title {
+  margin: 0 0 0.5rem;
+  padding-left: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.portfolio .nav-btn {
+  position: relative;
+  padding: 1.25rem;
+  overflow: hidden;
+  text-align: right;
+  color: var(--text-muted);
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* chamfered corners on desktop */
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+}
+.portfolio .nav-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--accent);
+  transform: translateX(-4px);
+}
+.portfolio .nav-btn.active {
+  color: #000;
+  font-weight: 700;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 25px var(--accent-glow);
+}
+
+.portfolio .nav-label {
+  position: relative;
+  z-index: 10;
+  display: block;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.portfolio .nav-sub {
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+.portfolio .nav-btn.active .nav-sub { color: rgba(0, 0, 0, 0.6); }
+
+.portfolio .nav-icon-bg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  z-index: 1;
+  color: var(--text-muted);
+  opacity: 0.2;
+  transform: translateY(-50%) rotate(-10deg);
+  transition: all 0.3s;
+}
+.portfolio .nav-btn:hover .nav-icon-bg { opacity: 0.4; color: var(--accent); transform: translateY(-50%) rotate(0) scale(1.1); }
+.portfolio .nav-btn.active .nav-icon-bg { opacity: 0.1; color: #000; }
+.portfolio .nav-icon-mobile { display: none; }
+
+.portfolio .sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+.portfolio .stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: #666;
+}
+.portfolio .stat-bar { height: 2px; margin-top: 6px; background: #222; }
+.portfolio .stat-fill { height: 100%; background: var(--accent); }
+
+/* ---------- Mobile: sidebar becomes a bottom tab bar ---------- */
+
+@media (max-width: 900px) {
+  .portfolio { height: 100dvh; overflow: hidden; }
+
+  .portfolio .content-wrapper { flex-direction: column; gap: 0; padding: 0; }
+
+  .portfolio .main-display {
+    order: 1;
+    height: calc(100% - 70px);
+    border: none;
+    border-radius: 0;
+  }
+  .portfolio .viewport { padding: 1rem 1rem 3rem; }
+
+  .portfolio .sidebar {
+    order: 2;
+    z-index: 50;
+    flex-direction: row;
+    flex-shrink: 0;
+    gap: 0;
+    width: 100%;
+    height: auto;
+    padding: 0 0 env(safe-area-inset-bottom, 10px);
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+  .portfolio .sidebar-title,
+  .portfolio .sidebar-footer,
+  .portfolio .nav-sub { display: none; }
+
+  .portfolio .nav-btn {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 60px;
+    padding: 0.5rem;
+    text-align: center;
+    background: transparent;
+    border: none;
+    border-top: 2px solid transparent;
+    border-radius: 0;
+    clip-path: none;
+  }
+  .portfolio .nav-btn:hover { background: rgba(255, 255, 255, 0.02); transform: none; }
+  .portfolio .nav-btn.active { color: var(--accent); background: transparent; box-shadow: none; border-top-color: var(--accent); }
+
+  .portfolio .nav-icon-bg { display: none; }
+  .portfolio .nav-icon-mobile { display: block; margin-bottom: 2px; color: var(--text-muted); }
+  .portfolio .nav-btn.active .nav-icon-mobile { color: var(--accent); }
+
+  .portfolio .nav-label { font-size: 0.65rem; letter-spacing: 0; color: var(--text-muted); }
+  .portfolio .nav-btn.active .nav-label { color: var(--accent); }
+}

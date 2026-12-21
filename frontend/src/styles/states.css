@@ -1,0 +1,22 @@
+/* Shared loading / error / spinner styles. */
+
+.loading-state,
+.error-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 3rem 1rem;
+  min-height: 160px;
+  width: 100%;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--text-muted, #888);
+}
+
+.error-state { color: #f87171; }
+
+.spinner,
+.animate-spin { animation: spin 1s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }

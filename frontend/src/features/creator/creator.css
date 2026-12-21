@@ -1,0 +1,275 @@
+.theme-creator .section-header {
+    margin-bottom: 1rem;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.theme-creator .section-header.center {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+}
+.theme-creator .section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: white;
+    line-height: 1;
+}
+.theme-creator .header-line {
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+.theme-creator .header-count {
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+}
+.theme-creator .gallery-grid {
+    display: grid;
+    /* Responsive Grid: Cards shrink but never below 250px */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+.theme-creator .sketch-card {
+    background: #0e3239;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.theme-creator .sketch-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+}
+.theme-creator .sketch-frame {
+    aspect-ratio: 4 / 5;
+    background: #000;
+    border: 1px solid #222;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.theme-creator .sketch-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.3s, transform 0.5s;
+    filter: sepia(20%) contrast(1.1);
+}
+.theme-creator .sketch-title {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--text-main);
+    line-height: 1;
+}
+.theme-creator .sketch-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+.theme-creator .library-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.theme-creator .book-showcase {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.theme-creator .book-cover-container {
+    display: flex;
+    justify-content: center;
+}
+.theme-creator .book-cover-3d {
+    width: 180px;
+    height: 270px;
+    position: relative;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+.theme-creator .book-front {
+    width: 100%;
+    height: 100%;
+    background: #111;
+    border: 1px solid #444;
+    border-radius: 4px 8px 8px 4px;
+    box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.4s ease;
+    transform: rotateY(-15deg);
+}
+.theme-creator .book-showcase:hover .book-front {
+    transform: rotateY(0deg) scale(1.02);
+}
+.theme-creator .book-spine {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    bottom: 2px;
+    width: 20px;
+    background: #222;
+    transform: translateX(-18px) translateZ(-10px) rotateY(-90deg);
+    border-radius: 4px 0 0 4px;
+}
+.theme-creator .book-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.theme-creator .book-details h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 0.5rem 0;
+    color: white;
+}
+.theme-creator .book-author {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+.theme-creator .book-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 1.5rem;
+}
+.theme-creator .book-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.theme-creator .read-btn,
+.theme-creator .outline-btn {
+    padding: 0.7rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+}
+.theme-creator .read-btn {
+    background: var(--accent);
+    color: #000;
+}
+.theme-creator .outline-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: white;
+}
+.theme-creator .vision-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+.theme-creator .vision-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 12px;
+    position: relative;
+    transition: all 0.3s;
+}
+.theme-creator .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(1, 3, 5, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+.theme-creator .img-modal {
+    position: relative;
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.theme-creator .img-modal img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+.theme-creator .close-modal {
+    position: absolute;
+    top: -40px;
+    right: 0;
+    background: none;
+    border: none;
+    outline: #22d3ee;
+    color: white;
+    cursor: pointer;
+    padding: 0px 5px;
+}
+.theme-creator .modal-caption {
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    color: white;
+    margin-top: 1rem;
+    text-align: center;
+}
+@media (max-width: 900px) {
+.theme-creator .section-header {
+        display: block;
+        justify-content: center;
+        text-align: center;
+}
+.theme-creator .section-header h2 {
+        font-size: 1.8rem;
+}
+.theme-creator .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        /* Smaller cards */
+        gap: 1rem;
+}
+.theme-creator .book-showcase {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        text-align: center;
+}
+.theme-creator .book-cover-3d {
+        width: 140px;
+        height: 210px;
+        margin: 0 auto;
+}
+.theme-creator .book-actions {
+        justify-content: center;
+}
+.theme-creator .modal-overlay {
+        padding: 1rem;
+}
+.theme-creator .close-modal {
+        top: -30px;
+        right: 0;
+}
+
+}

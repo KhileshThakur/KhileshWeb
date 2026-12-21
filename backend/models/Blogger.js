@@ -1,27 +1,21 @@
 import mongoose from "mongoose";
+import { str, strs } from "./helpers.js";
 
-const SnippetSchema = new mongoose.Schema({
-    cat: { type: String, required: true },
-    title: { type: String, required: true },
-    code: { type: String, required: true }
-  });
+const Snippet = mongoose.model("Snippet", new mongoose.Schema({ cat: str, title: str, code: str }));
 
-const RoadmapSchema = new mongoose.Schema({
-    title: { type: String, required: true },
-    level: { type: String, required: true },
-    steps: { type: [{ title: String, desc: String }], required: true }
-  });
+const Roadmap = mongoose.model("Roadmap", new mongoose.Schema({
+  title: str,
+  level: str,
+  steps: { type: [{ title: String, desc: String }], required: true },
+}));
 
+const Article = mongoose.model("Article", new mongoose.Schema({
+  title: str,
+  date: str,
+  tags: strs,
+  image: str,
+  desc: str,
+  content: str,
+}));
 
-const ArticleSchema = new mongoose.Schema({
-    title: { type: String, required: true },
-    date: { type: String, required: true },
-    tags: { type: [String], required: true },
-    image: { type: String, required: true },
-    desc: { type: String, required: true },
-    content: { type: String, required: true }
-});
-
-export const Snippet = mongoose.model("Snippet", SnippetSchema);
-export const Roadmap = mongoose.model("Roadmap", RoadmapSchema);
-export const Article = mongoose.model("Article", ArticleSchema);
+export { Snippet, Roadmap, Article };

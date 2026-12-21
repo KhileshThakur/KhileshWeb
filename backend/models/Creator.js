@@ -1,23 +1,8 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
+import { str } from "./helpers.js";
 
-const SketchSchema = new mongoose.Schema({
-    title: { type: String, required: true },
-    date: { type: String, required: true },
-    img: { type: String, required: true }
-  });
+const Sketch = mongoose.model("Sketch", new mongoose.Schema({ title: str, date: str, img: str }));
+const Book = mongoose.model("Book", new mongoose.Schema({ title: str, author: str, desc: str, cover: str }));
+const Thought = mongoose.model("Thought", new mongoose.Schema({ date: str, text: str }));
 
-const BookSchema = new mongoose.Schema({
-    title: { type: String, required: true },
-    author: { type: String, required: true },
-    desc: { type: String, required: true },
-    cover: { type: String, required: true }
-  });
-
-const ThoughtsSchema = new mongoose.Schema({
-    date: { type: String, required: true },
-    text: { type: String, required: true }
-  });
-
-export const Sketch = mongoose.model("Sketch", SketchSchema);
-export const Book = mongoose.model("Book", BookSchema);
-export const Thought = mongoose.model("Thought", ThoughtsSchema);
+export { Sketch, Book, Thought };

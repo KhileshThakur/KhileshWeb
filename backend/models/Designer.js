@@ -1,27 +1,25 @@
 import mongoose from "mongoose";
+import { str, strs } from "./helpers.js";
 
-const GallerySchema = new mongoose.Schema({
+const Gallery = mongoose.model("Gallery", new mongoose.Schema({
+  title: str,
+  category: str,
+  image: str,
+  tags: strs,
+  link: String,
+}));
 
-    title: { type: String, required: true },
-    category: { type: String, required: true },
-    image: { type: String, required: true },
-    tags: { type: [String], required: true },
-    link: { type: String }
-  });
+const Tool = mongoose.model("Tool", new mongoose.Schema({
+  name: str,
+  icon: str,
+  level: str,
+}));
 
-const ToolSchema = new mongoose.Schema({
-    name: { type: String, required: true },
-    icon: { type: String, required: true },
-    level: { type: String, required: true }
-  });
+const DesignerService = mongoose.model("DesignerService", new mongoose.Schema({
+  title: str,
+  icon: str,
+  desc: str,
+  items: strs,
+}));
 
-const ServiceSchema = new mongoose.Schema({
-    title: { type: String, required: true },
-    icon: { type: String, required: true },
-    desc: { type: String, required: true },
-    items: { type: [String], required: true }
-  });
-
-export const Gallery = mongoose.model("Gallery", GallerySchema);
-export const Tool = mongoose.model("Tool", ToolSchema);
-export const DesignerService = mongoose.model("DesignerService", ServiceSchema);
+export { Gallery, Tool, DesignerService };

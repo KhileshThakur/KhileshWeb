@@ -5,83 +5,46 @@ import dotenv from "dotenv";
 import cors from "cors";
 import mongoose from "mongoose";
 
-// Config & Models
-import { connectDB } from "./backend/config/db.js"; 
+import { connectDB } from "./backend/config/db.js";
 import { User } from "./backend/models/User.js";
-
-// Routes
-import developerRoutes from "./backend/routes/developerRoutes.js";
-import designerRoutes from "./backend/routes/designerRoutes.js";
-import creatorRoutes from "./backend/routes/creatorRoutes.js";
-import bloggerRoutes from "./backend/routes/bloggerRoutes.js";
-import authRoutes from "./backend/routes/authRoutes.js";
-import profileRoutes from "./backend/routes/profileRoutes.js";
+import apiRoutes from "./backend/routes/index.js";
+import { notFound, errorHandler } from "./backend/middleware/errorHandler.js";
 
 dotenv.config();
 
+const { NODE_ENV, PORT = 5000, ADMIN_USERNAME = "admin", ADMIN_PASSWORD } = process.env;
 const app = express();
 
-// Middleware
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "1mb" }));
+app.use("/api", apiRoutes);
+app.use("/api", notFound); // unknown /api paths -> JSON 404
 
-// --- ROUTES ---
-app.use('/api/auth', authRoutes);
-app.use('/api/developer', developerRoutes);
-app.use('/api/designer', designerRoutes);
-app.use('/api/creator', creatorRoutes);
-app.use('/api/blogger', bloggerRoutes);
-app.use('/api/profile', profileRoutes);
+// Serve the built frontend in production
+if (NODE_ENV === "production") {
+  const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), "frontend", "dist");
+  app.use(express.static(dist));
+  app.get(/.*/, (req, res) => res.sendFile(path.join(dist, "index.html")));
+}
 
-// --- SEED ADMIN FUNCTION ---
+app.use(errorHandler);
+
+// Create the default admin on first run
 const seedAdmin = async () => {
   try {
-    const adminExists = await User.findOne({ username: "admin" });
-    if (!adminExists) {
-      console.log("🌱 No admin found. Seeding default admin...");
-      await User.create({
-        username: process.env.ADMIN_USERNAME || "admin",
-        password: process.env.ADMIN_PASSWORD || "admin123"
-      });
-      console.log(`✅ Default Admin created: '${process.env.ADMIN_USERNAME || "admin"}'`);
-    }
-  } catch (error) {
-    // Only log error if not a connection closed error (common in tests)
-    if (error.name !== 'MongoServerClosedError') {
-      console.error("❌ Seeding error:", error);
-    }
+    if (await User.exists({ username: ADMIN_USERNAME })) return;
+    if (!ADMIN_PASSWORD) console.warn("⚠️  ADMIN_PASSWORD not set — using insecure default 'admin123'");
+    await User.create({ username: ADMIN_USERNAME, password: ADMIN_PASSWORD || "admin123" });
+    console.log(`✅ Default admin created: '${ADMIN_USERNAME}'`);
+  } catch (err) {
+    if (err.name !== "MongoServerClosedError") console.error("❌ Seeding error:", err);
   }
 };
 
-// --- SERVING FRONTEND ---
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const frontendPath = path.join(__dirname, "frontend", "dist");
-
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static(frontendPath));
-  app.get(/.*/, (req, res) => {
-    res.sendFile(path.join(frontendPath, "index.html"));
-  });
-}
-
-if (process.env.NODE_ENV !== 'test') {
-  
-  // 1. Connect to DB
+if (NODE_ENV !== "test") {
   connectDB();
-
-  // 2. Listen for connection open to run seeder
-  mongoose.connection.once('open', () => {
-    console.log('🔌 DB Connection Verified. Checking for Admin...');
-    seedAdmin();
-  });
-
-  // 3. Start Server
-  const PORT = process.env.PORT || 5000;
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
+  mongoose.connection.once("open", seedAdmin);
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 }
 
-// Export app for testing
 export default app;

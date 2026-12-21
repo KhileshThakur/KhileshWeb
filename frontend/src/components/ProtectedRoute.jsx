@@ -1,17 +1,8 @@
-import React from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate } from "react-router-dom";
+import { TOKEN_KEY } from "../api/client";
 
-const ProtectedRoute = ({ children }) => {
-  // Check if token exists in LocalStorage
-  const token = localStorage.getItem('adminToken');
-
-  if (!token) {
-    // If not authenticated, redirect to Login
-    return <Navigate to="/login" replace />;
-  }
-
-  // If authenticated, render the child component (Dashboard)
-  return children;
-};
+// Redirects to /login unless an admin token exists.
+const ProtectedRoute = ({ children }) =>
+  localStorage.getItem(TOKEN_KEY) ? children : <Navigate to="/login" replace />;
 
 export default ProtectedRoute;

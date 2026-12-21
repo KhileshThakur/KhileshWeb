@@ -1,0 +1,108 @@
+import { Fragment, useState } from "react";
+import { Link } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
+
+import "../../styles/themes.css";
+import "../../styles/shell.css";
+
+/** Small colored dots for the top-right corner of the top bar. */
+export const StatusDots = ({ colors }) => (
+  <div className="status-dots">
+    {colors.map((color) => <span key={color} className="dot" style={{ background: color }} />)}
+  </div>
+);
+
+/**
+ * Shared layout for the Developer / Designer / Creator / Blogger pages.
+ *
+ * Props
+ *   theme         "developer" | "designer" | "creator" | "blogger"  (see styles/themes.css)
+ *   crumbs        ["System", "Developer"]   -> breadcrumb, active tab id is appended
+ *   sidebarTitle  heading above the nav buttons
+ *   tabs          [{ id, label, sub, icon, mobileIcon?, render }]
+ *   footer        { left, right, fill: [12, 40, 25] }   animated "system stats" bar
+ *   topRight      optional node shown at the right of the top bar
+ *   onTabChange   optional callback(tabId)
+ *   children      rendered inside the main panel (use for modals)
+ */
+export default function PortfolioShell({
+  theme, crumbs, sidebarTitle, tabs, footer, topRight, onTabChange, children,
+}) {
+  const [activeId, setActiveId] = useState(tabs[0].id);
+  const active = tabs.find((t) => t.id === activeId) ?? tabs[0];
+
+  const select = (id) => {
+    setActiveId(id);
+    onTabChange?.(id);
+  };
+
+  return (
+    <div className={`portfolio theme-${theme}`}>
+      <div className="overlay" />
+
+      <div className="content-wrapper">
+        <main className="main-display">
+          {children}
+
+          <header className="top-bar">
+            <Link className="back-btn" to="/" title="Back to Home"><ArrowLeft size={20} /></Link>
+            <div className="breadcrumbs">
+              {crumbs.map((crumb) => <Fragment key={crumb}>{crumb} <span>/</span> </Fragment>)}
+              {active.id}
+            </div>
+            {topRight && <div className="top-bar-extra">{topRight}</div>}
+          </header>
+
+          <div className="viewport">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                className="view-motion"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+              >
+                {active.render()}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </main>
+
+        <aside className="sidebar">
+          <h3 className="sidebar-title">{sidebarTitle}</h3>
+
+          {tabs.map(({ id, label, sub, icon: Icon, mobileIcon: MobileIcon = Icon }) => (
+            <div
+              key={id}
+              role="button"
+              tabIndex={0}
+              className={`nav-btn ${id === active.id ? "active" : ""}`}
+              onClick={() => select(id)}
+              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && select(id)}
+            >
+              <Icon size={40} className="nav-icon-bg" />
+              <MobileIcon size={24} className="nav-icon-mobile" />
+              <span className="nav-label">{label}</span>
+              <span className="nav-sub">{sub}</span>
+            </div>
+          ))}
+
+          {footer && (
+            <div className="sidebar-footer">
+              <div className="stat-row"><span>{footer.left}</span><span>{footer.right}</span></div>
+              <div className="stat-bar">
+                <motion.div
+                  className="stat-fill"
+                  animate={{ width: footer.fill.map((n) => `${n}%`) }}
+                  transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
+                />
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  );
+}

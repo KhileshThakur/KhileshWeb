@@ -1,36 +1,30 @@
 import mongoose from "mongoose";
+import { str, strs } from "./helpers.js";
 
-const SkillSchema = new mongoose.Schema(
-  {
-    category: {
-      type: String,
-      required: true
-    },
-    name: { type: String, required: true },
-    level: { type: String, required: true },
-    icon: { type: String },
-    xp: { type: String, default: "0 Yrs" }
-  });
+const Skill = mongoose.model("Skill", new mongoose.Schema({
+  category: str,
+  name: str,
+  level: str,
+  icon: String,
+  xp: { type: String, default: "0 Yrs" },
+}));
 
-const ProjectSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  desc: { type: String, required: true },
-  tech: { type: [String], required: true },
-  year: { type: String, required: true },
-  image: { type: String },
-  sourceLink: {type: String},
-  liveLink: {type: String},
-  status: { type: String}
-});
+const Project = mongoose.model("Project", new mongoose.Schema({
+  title: str,
+  desc: str,
+  tech: strs,
+  year: str,
+  image: String,
+  sourceLink: String,
+  liveLink: String,
+  status: String,
+}));
 
+const DeveloperService = mongoose.model("Service", new mongoose.Schema({
+  title: str,
+  icon: str,
+  desc: str,
+  tags: strs,
+}));
 
-const ServiceSchema = new mongoose.Schema({
-  title: { type: String, required: true },
-  icon: { type: String, required: true },
-  desc: { type: String, required: true },
-  tags: { type: [String], required: true }
-});
-
-export const Skill = mongoose.model("Skill", SkillSchema);
-export const Project = mongoose.model("Project", ProjectSchema);
-export const DeveloperService = mongoose.model("Service", ServiceSchema);
+export { Skill, Project, DeveloperService };
