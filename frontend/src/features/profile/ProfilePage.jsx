@@ -162,36 +162,57 @@ const ProfilePage = () => {
             </motion.div>
           )}
 
-          {experience && (
-            <motion.div className="content-card span-2 tall-card" variants={cardVars}>
-              <div className="card-header">
-                <LucideIcons.Briefcase className="accent-icon" size={20} />
-                <h3>{experience.meta.title}</h3>
-                <span className='card-header-id'>{experience.meta.id}</span>
-              </div>
-              <div className="timeline-container">
-                {experience.items.map((job, i) => (
-                  <div key={i} className="timeline-block">
-                    <div className="timeline-line"></div>
-                    <div className="timeline-dot"></div>
-                    <div className="timeline-content">
-                      <div className="job-header">
-                        <h4 className="job-role">{job.role}</h4>
-                        <span className="job-date">{job.date}</span>
+          <div className="col-stack span-2">
+
+            {experience && (
+              <motion.div className="content-card order-exp" variants={cardVars}>
+                <div className="card-header">
+                  <LucideIcons.Briefcase className="accent-icon" size={20} />
+                  <h3>{experience.meta.title}</h3>
+                  <span className='card-header-id'>{experience.meta.id}</span>
+                </div>
+                <div className="timeline-container">
+                  {experience.items.map((job, i) => (
+                    <div key={i} className="timeline-block">
+                      <div className="timeline-line"></div>
+                      <div className="timeline-dot"></div>
+                      <div className="timeline-content">
+                        <div className="job-header">
+                          <h4 className="job-role">{job.role}</h4>
+                          <span className="job-date">{job.date}</span>
+                        </div>
+                        <div className="job-company">{job.company}</div>
+                        <p className="job-desc">{job.desc}</p>
                       </div>
-                      <div className="job-company">{job.company}</div>
-                      <p className="job-desc">{job.desc}</p>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          )}
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {hobbies && (
+              <motion.div className="content-card order-hob" variants={cardVars}>
+                <div className="card-header">
+                  <LucideIcons.Heart className="accent-icon" size={20} />
+                  <h3>{hobbies.meta.title}</h3>
+                  <span className='card-header-id'>{hobbies.meta.id}</span>
+                </div>
+                <div className="tags-cloud">
+                  {hobbies.items.map((h, i) => (
+                    <span key={i} className="tag">
+                      <DynamicIcon name={h.icon} size={14} /> {h.name}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+          </div>
 
           <div className="col-stack span-2">
 
             {education && (
-              <motion.div className="content-card" variants={cardVars}>
+              <motion.div className="content-card order-edu" variants={cardVars}>
                 <div className="card-header">
                   <LucideIcons.GraduationCap className="accent-icon" size={20} />
                   <h3>{education.meta.title}</h3>
@@ -213,7 +234,7 @@ const ProfilePage = () => {
             )}
 
             {skills && (
-              <motion.div className="content-card" variants={cardVars}>
+              <motion.div className="content-card order-ski" variants={cardVars}>
                 <div className="card-header">
                   <LucideIcons.Zap className="accent-icon" size={20} />
                   <h3>{skills.meta.title}</h3>
@@ -241,27 +262,10 @@ const ProfilePage = () => {
               </motion.div>
             )}
 
-            {hobbies && (
-              <motion.div className="content-card" variants={cardVars}>
-                <div className="card-header">
-                  <LucideIcons.Heart className="accent-icon" size={20} />
-                  <h3>{hobbies.meta.title}</h3>
-                  <span className='card-header-id'>{hobbies.meta.id}</span>
-                </div>
-                <div className="tags-cloud">
-                  {hobbies.items.map((h, i) => (
-                    <span key={i} className="tag">
-                      <DynamicIcon name={h.icon} size={14} /> {h.name}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-
           </div>
 
           {worldview && (
-            <motion.div className="content-card full-width worldview-card" variants={cardVars}>
+            <motion.div className="content-card full-width worldview-card order-world" variants={cardVars}>
               <div className="quote-mark">“</div>
               <p className="worldview-text">{worldview.text}</p>
             </motion.div>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import * as LucideIcons from "lucide-react";
+import EmptyState from "../../components/ui/EmptyState";
 import useResource from "../../hooks/useResource";
 import { getDeveloperProjects } from "../../api/public-api";
 
@@ -12,7 +13,7 @@ export const WorkView = () => {
   const activeProject = selectedProject ?? projects[0]; // default to the first project
 
   if (fallback) return fallback;
-  if (!activeProject) return <div className="work-layout">No projects found.</div>;
+  if (!activeProject) return <EmptyState title="No projects yet" message="Projects added in the admin dashboard will show up here." />;
 
   return (
     <motion.div

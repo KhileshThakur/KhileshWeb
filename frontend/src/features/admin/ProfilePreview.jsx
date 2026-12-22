@@ -49,7 +49,7 @@ const ProfilePreview = ({ data, onEdit }) => {
           </div>
         </Card>
 
-        <Card icon={Icons.BarChart2} title="Vital Stats">
+        <Card icon={Icons.BarChart2} title="Vital Stats" className="wide">
           <div className="stats-row">
             {stats?.map((s, i) => (
               <div key={i} className="stat-box"><span className="val">{s.value}</span><span className="lbl">{s.label}</span></div>
@@ -85,14 +85,6 @@ const ProfilePreview = ({ data, onEdit }) => {
           </div>
         </Card>
 
-        <Card icon={Icons.Cpu} title={titleOf("skills", "Skills")}>
-          <div className="skills-list">
-            {sections.skills?.items?.map((s, i) => (
-              <div key={i} className="skill-row"><span>{s.name}</span><div className="skill-bar"><div style={{ width: `${s.val}%` }} /></div></div>
-            ))}
-          </div>
-        </Card>
-
         <Card icon={Icons.Layers} title={titleOf("techStack", "Tech Stack")} className="wide">
           <div className="tech-grid">
             {sections.techStack?.items?.map((t, i) => (
@@ -104,7 +96,15 @@ const ProfilePreview = ({ data, onEdit }) => {
           </div>
         </Card>
 
-        <Card icon={Icons.GraduationCap} title={titleOf("education", "Education")}>
+        <Card icon={Icons.Cpu} title={titleOf("skills", "Skills")}>
+          <div className="skills-list">
+            {sections.skills?.items?.map((s, i) => (
+              <div key={i} className="skill-row"><span>{s.name}</span><div className="skill-bar"><div style={{ width: `${s.val}%` }} /></div></div>
+            ))}
+          </div>
+        </Card>
+
+        <Card icon={Icons.GraduationCap} title={titleOf("education", "Education")} className="full education">
           <Timeline items={sections.education?.items} renderItem={(item) => (
             <div className="timeline-item compact">
               <strong>{item.degree}</strong><div className="text-dim">{item.school}</div><small>{item.date}</small>

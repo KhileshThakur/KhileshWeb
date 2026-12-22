@@ -252,7 +252,7 @@ const ProfileTab = () => {
                     </div>
                   ))}
                 </div>
-              </motion.div>
+              </motion.div> 
             )}
 
             {hobbies && (

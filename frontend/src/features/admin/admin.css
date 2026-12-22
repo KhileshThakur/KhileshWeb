@@ -875,7 +875,7 @@
 }
 
 @media (max-width: 768px) {
-  #admin-page .admin-shell {
+  #admin-page.admin-shell {
     flex-direction: column;
   }
 
@@ -933,4 +933,32 @@
 
 #admin-page body>.wp-portal-overlay {
   position: fixed;
+}
+
+/* --- PROFILE PREVIEW ALIGNMENT --- */
+#admin-page .preview-header .ml-auto { margin-left: auto; flex-shrink: 0; }
+#admin-page .preview-avatar { flex-shrink: 0; }
+#admin-page .education .timeline-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+#admin-page .time-head { gap: 12px; }
+#admin-page .time-date,
+#admin-page .stat-box .lbl,
+#admin-page .highlight-tag { font-family: 'JetBrains Mono', monospace; }
+
+@media (max-width: 768px) {
+  #admin-page .preview-grid { grid-template-columns: minmax(0, 1fr); }
+  #admin-page .preview-card.full,
+  #admin-page .preview-card.wide { grid-column: auto; }
+  #admin-page .preview-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  #admin-page .preview-header h2 { font-size: 1.75rem; }
+  #admin-page .resume-tag { margin-inline: auto; }
+  #admin-page .preview-header .ml-auto { margin-left: 0; }
+  #admin-page .content-viewport { padding: 1rem; }
 }

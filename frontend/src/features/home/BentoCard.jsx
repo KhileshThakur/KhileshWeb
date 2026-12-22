@@ -2,7 +2,7 @@ import { motion, useSpring, useMotionValue } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { DecryptText } from "./LockScreen";
 
-export const BentoCard = ({ children, className = "", color = "#1DCD9F", onClick, delay = 0, onHover }) => {
+export const BentoCard = ({ children, className = "", color = "#1DCD9F", onClick, delay = 0, onSelect }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -10,6 +10,9 @@ export const BentoCard = ({ children, className = "", color = "#1DCD9F", onClick
     const rect = e.currentTarget.getBoundingClientRect();
     const xPct = (e.clientX - rect.left) / rect.width - 0.5;
     const yPct = (e.clientY - rect.top) / rect.height - 0.5;
+    // Cursor position for the spotlight
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
     x.set(yPct * 5);
     y.set(xPct * -5);
   };
@@ -32,8 +35,10 @@ export const BentoCard = ({ children, className = "", color = "#1DCD9F", onClick
       }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      onPointerEnter={onHover}
-      onClick={onClick}
+      onClick={(e) => {
+        onSelect?.();
+        onClick?.(e);
+      }}
       className={`bento-card group ${className}`}
     >
       <div
@@ -49,6 +54,8 @@ export const BentoCard = ({ children, className = "", color = "#1DCD9F", onClick
       </div>
 
       <div className="border-glow" style={{ color }} />
+      <div className="spotlight" style={{ "--c": color }} />
+      <div className="hud-corners" style={{ color }} />
 
       <div className="corner-plus">
         <Plus size={10} style={{ color }} />

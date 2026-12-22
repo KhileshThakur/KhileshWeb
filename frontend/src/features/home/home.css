@@ -474,3 +474,34 @@
         padding: 0.05rem;
     }
 }
+
+/* Hover: silent spotlight that follows the cursor, plus HUD corner brackets */
+.spotlight,
+.hud-corners {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 15;
+}
+.spotlight {
+    inset: 0;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--c) 18%, transparent), transparent 70%);
+    transition: opacity 0.3s;
+}
+.hud-corners {
+    inset: 2px;
+    transition: opacity 0.2s, inset 0.25s ease-out;
+}
+.hud-corners::before,
+.hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+}
+.hud-corners::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.hud-corners::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+.bento-card:hover .spotlight { opacity: 1; }
+.bento-card:hover .hud-corners { opacity: 1; inset: 8px; }

@@ -91,7 +91,7 @@ const Header = ({ header }) => (
   </div>
 );
 
-const ProfileCard = ({ profile, onOpen, onHover }) => {
+const ProfileCard = ({ profile, onOpen, onSelect }) => {
   const header = profile?.header || {};
   const intro = profile?.sections?.manifesto?.paragraphs?.[0];
   const resumeHref = profile?.resume?.href;
@@ -102,7 +102,7 @@ const ProfileCard = ({ profile, onOpen, onHover }) => {
   };
 
   return (
-    <BentoCard onClick={onOpen} onHover={onHover} color={GOLD} delay={0.1} className="col-span-2 row-span-3 flex flex-col p-0 cursor-pointer">
+    <BentoCard onClick={onOpen} onSelect={onSelect} color={GOLD} delay={0.1} className="col-span-2 row-span-3 flex flex-col p-0 cursor-pointer">
       <div className="profile-img-container">
         <img src={header.avatar || ProfileImg} alt="Profile" className="profile-img" />
         <div className="profile-overlay" />
@@ -133,8 +133,8 @@ const ProfileCard = ({ profile, onOpen, onHover }) => {
   );
 };
 
-const LinkCard = ({ icon: Icon, color, iconBg, iconColor, label, value, delay, open, onHover }) => (
-  <BentoCard onClick={open} onHover={onHover} color={color} delay={delay} className="col-span-1 row-span-1 group">
+const LinkCard = ({ icon: Icon, color, iconBg, iconColor, label, value, delay, open, onSelect }) => (
+  <BentoCard onClick={open} onSelect={onSelect} color={color} delay={delay} className="col-span-1 row-span-1 group">
     <div className="menu-item">
       <div className="flex justify-between items-start">
         <div style={{ padding: "0.75rem", backgroundColor: iconBg, borderRadius: "0.5rem", color: iconColor }}><Icon size={24} /></div>
@@ -148,12 +148,12 @@ const LinkCard = ({ icon: Icon, color, iconBg, iconColor, label, value, delay, o
   </BentoCard>
 );
 
-const AdminCard = ({ onOpen, onHover }) => (
+const AdminCard = ({ onOpen, onSelect }) => (
   <BentoCard
     color={YELLOW}
     delay={0.9}
     onClick={onOpen}
-    onHover={onHover}
+    onSelect={onSelect}
     className="col-span-1 row-span-1 p-6 flex flex-col justify-between overflow-hidden cursor-pointer hover:bg-white/5 transition-colors group"
   >
     <div style={{ padding: "1.5rem", display: "flex", flexDirection: "column", height: "100%", justifyContent: "space-between", position: "relative", zIndex: 10 }}>
@@ -205,7 +205,7 @@ const Footer = ({ name }) => (
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { play: playHover } = useSound("/beep.mp3", 1);
+  const { play: playClick } = useSound("/tech-click.mp3", 0.3);
   const { data } = useProfile();
   const profile = data?.data;
 
@@ -214,17 +214,17 @@ export default function Dashboard() {
       <Header header={profile?.header || {}} />
 
       <div className="bento-grid">
-        <ProfileCard profile={profile} onOpen={() => navigate("/profile")} onHover={playHover} />
+        <ProfileCard profile={profile} onOpen={() => navigate("/profile")} onSelect={playClick} />
 
         {SECTION_CARDS.map(({ to, title, icon, sub, color, delay, Preview }) => (
-          <BentoCard key={to} onClick={() => navigate(to)} onHover={playHover} color={color} delay={delay} className="col-span-2 row-span-1">
+          <BentoCard key={to} onClick={() => navigate(to)} onSelect={playClick} color={color} delay={delay} className="col-span-2 row-span-1">
             <MenuItem title={title} icon={icon} sub={sub} color={color}><Preview /></MenuItem>
           </BentoCard>
         ))}
 
-        {LINK_CARDS.map((card) => <LinkCard key={card.label} {...card} onHover={playHover} />)}
+        {LINK_CARDS.map((card) => <LinkCard key={card.label} {...card} onSelect={playClick} />)}
 
-        <AdminCard onOpen={() => navigate("/admin")} onHover={playHover} />
+        <AdminCard onOpen={() => navigate("/admin")} onSelect={playClick} />
       </div>
 
       <Footer name={profile?.header?.name} />

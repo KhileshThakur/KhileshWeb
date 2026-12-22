@@ -270,3 +270,8 @@
   .portfolio .nav-label { font-size: 0.65rem; letter-spacing: 0; color: var(--text-muted); }
   .portfolio .nav-btn.active .nav-label { color: var(--accent); }
 }
+
+/* Number-key hint on each nav button (desktop only) */
+.portfolio .nav-key { position: absolute; top: 8px; right: 10px; z-index: 10; opacity: 0.5; }
+.portfolio .nav-btn.active .nav-key { color: rgba(0, 0, 0, 0.6); border-color: rgba(0, 0, 0, 0.3); background: transparent; }
+@media (max-width: 900px) { .portfolio .nav-key { display: none; } }

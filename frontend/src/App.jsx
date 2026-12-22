@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
+import CommandPalette from "./components/ui/CommandPalette";
 
 // Every page is its own chunk, so visitors never download the admin dashboard.
 const HomePage = lazy(() => import("./features/home/HomePage"));
@@ -10,6 +11,7 @@ const BloggerPage = lazy(() => import("./features/blogger/BloggerPage"));
 const CreatorPage = lazy(() => import("./features/creator/CreatorPage"));
 const ProfilePage = lazy(() => import("./features/profile/ProfilePage"));
 const LoginPage = lazy(() => import("./features/auth/LoginPage"));
+const NotFound = lazy(() => import("./features/NotFound"));
 const AdminDashboard = lazy(() => import("./features/admin/AdminDashboard"));
 
 export default function App() {
@@ -24,7 +26,9 @@ export default function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
+      <CommandPalette />
     </Suspense>
   );
 }

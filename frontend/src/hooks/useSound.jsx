@@ -20,13 +20,30 @@ const unlock = () => {
   document.addEventListener(evt, unlock, { once: true, passive: true })
 );
 
+const MIN_GAP_MS = 120; // stops sounds piling up when the mouse sweeps across cards
+
+// One player per file, shared by every component that uses it
+const players = new Map();
+const getPlayer = (src) => {
+  if (!players.has(src)) {
+    const audio = new Audio(src);
+    audio.preload = "auto";
+    players.set(src, { audio, last: 0 });
+  }
+  return players.get(src);
+};
+
 const useSound = (src, volume = 0.15) => {
-  useEffect(() => { new Audio(src).preload = "auto"; }, [src]); // warm the cache
+  useEffect(() => { getPlayer(src); }, [src]); // warm the cache
 
   const play = useCallback(() => {
-    const audio = new Audio(src);
-    audio.volume = volume;
-    audio.play().catch(() => {});
+    const player = getPlayer(src);
+    const now = performance.now();
+    if (now - player.last < MIN_GAP_MS) return;
+    player.last = now;
+    player.audio.volume = volume;
+    player.audio.currentTime = 0; // restart instead of stacking another copy
+    player.audio.play().catch(() => {});
   }, [src, volume]);
 
   return { play };

@@ -1,10 +1,12 @@
 import { useState, useMemo } from "react";
 import * as LucideIcons from "lucide-react";
+import useToast from "../../hooks/useToast";
 import useResource from "../../hooks/useResource";
 import { getBloggerSnippets } from "../../api/public-api";
 
 export const SnippetsView = () => {
   const [filterText, setFilterText] = useState("");
+  const toast = useToast();
   const [pickedSnippet, setSelectedSnippet] = useState(null);
   const [copiedId, setCopiedId] = useState(null);
 
@@ -28,6 +30,7 @@ export const SnippetsView = () => {
   const handleCopy = (code, id) => {
     navigator.clipboard.writeText(code).then(() => {
       setCopiedId(id);
+      toast.success("Snippet copied to clipboard");
       setTimeout(() => setCopiedId(null), 2000);
     });
   };

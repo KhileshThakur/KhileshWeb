@@ -1,0 +1,184 @@
+/* Shared UI: toasts, confirm dialog, command palette, empty state, 404. */
+
+kbd {
+  padding: 2px 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  color: #aaa;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+/* ---------- Toasts ---------- */
+.toast-stack {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 4000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: calc(100vw - 2.5rem);
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 240px;
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  color: #fff;
+  background: rgba(15, 15, 15, 0.95);
+  border: 1px solid #2a2a2a;
+  border-left: 3px solid var(--toast-color);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+.toast svg:first-child { color: var(--toast-color); flex-shrink: 0; }
+.toast--success { --toast-color: #22c55e; }
+.toast--error { --toast-color: #ef4444; }
+.toast--info { --toast-color: #38bdf8; }
+.toast span { flex: 1; }
+.toast-close { padding: 2px; color: #777; background: none; border: none; }
+.toast-close:hover { color: #fff; border: none; }
+
+/* ---------- Confirm dialog ---------- */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+.dialog {
+  width: 100%;
+  max-width: 380px;
+  padding: 1.75rem;
+  text-align: center;
+  color: #fff;
+  background: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+}
+.dialog-icon {
+  display: inline-flex;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+  border-radius: 50%;
+}
+.dialog h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.dialog p { margin: 0 0 1.5rem; font-size: 0.85rem; color: #999; }
+.dialog-actions { display: flex; gap: 0.75rem; }
+.dialog-btn { flex: 1; padding: 0.65rem; font-size: 0.85rem; color: #ddd; background: #1a1a1a; border: 1px solid #2a2a2a; }
+.dialog-btn:hover { border-color: #555; }
+.dialog-btn--danger { color: #fff; background: #dc2626; border-color: #dc2626; }
+.dialog-btn--danger:hover { background: #ef4444; border-color: #ef4444; }
+.dialog-btn:disabled { opacity: 0.6; cursor: wait; }
+
+/* ---------- Command palette ---------- */
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14vh 1rem 1rem;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+}
+.palette {
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  color: #fff;
+  background: #0b0b0b;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+.palette-input {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  color: #777;
+  border-bottom: 1px solid #1f1f1f;
+}
+.palette-input input {
+  flex: 1;
+  font: inherit;
+  font-size: 1rem;
+  color: #fff;
+  background: none;
+  border: none;
+  outline: none;
+}
+.palette-list { max-height: 340px; margin: 0; padding: 0.4rem; overflow-y: auto; list-style: none; }
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  color: #bbb;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.palette-item.active { color: #fff; background: rgba(255, 255, 255, 0.07); }
+.palette-group { min-width: 76px; font-family: "JetBrains Mono", monospace; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: #666; }
+.palette-label { flex: 1; font-size: 0.92rem; }
+.palette-empty { padding: 1.5rem; text-align: center; font-size: 0.85rem; color: #666; }
+
+/* ---------- Empty state ---------- */
+.empty-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-muted, #777);
+}
+.empty-state-box h4 { margin: 0.5rem 0 0; font-size: 1rem; color: var(--text-main, #fff); }
+.empty-state-box p { margin: 0; font-size: 0.85rem; }
+
+/* ---------- 404 ---------- */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+}
+.not-found h1 { margin: 0; font-size: clamp(5rem, 20vw, 10rem); line-height: 1; color: var(--accent); text-shadow: 0 0 40px var(--accent); }
+.not-found p { margin: 0 0 1rem; color: #888; }
+.not-found-actions { display: flex; gap: 0.75rem; }
+.not-found-actions a, .not-found-actions button { padding: 0.65rem 1.25rem; color: #fff; background: #111; border: 1px solid #2a2a2a; border-radius: 8px; font: inherit; font-size: 0.85rem; }
+.not-found-actions a:hover, .not-found-actions button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Top-bar search button (PortfolioShell) ---------- */
+.palette-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.palette-btn:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 900px) { .palette-btn span, .palette-btn kbd { display: none; } }

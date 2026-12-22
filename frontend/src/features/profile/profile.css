@@ -297,8 +297,6 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 32px;
-  /* Key to fixing overflow: Let height adapt */
-  height: fit-content;
   display: flex;
   flex-direction: column;
   transition: border-color 0.3s, transform 0.3s;
@@ -781,4 +779,46 @@
     padding: 12px 4px;
     gap: 10px;
   }
+}
+
+/* --- ALIGNMENT --- */
+#profile-page .content-area { align-content: start; }
+/* Both columns end on the same line: the last card fills the leftover height */
+#profile-page .col-stack > .content-card:last-child { flex: 1; }
+
+#profile-page .worldview-card { flex-direction: row; }
+#profile-page .tech-icon-box { flex-shrink: 0; }
+#profile-page .status-dot { flex-shrink: 0; }
+#profile-page .card-header-id,
+#profile-page .focus-badge,
+#profile-page .job-date,
+#profile-page .edu-year,
+#profile-page .skill-num { font-family: 'JetBrains Mono', monospace; }
+
+/* Short laptop screens: tighten the sidebar so the resume button stays visible */
+@media (min-width: 901px) and (max-height: 960px) {
+  #profile-page .layout-wrapper { padding-top: 20px; padding-bottom: 20px; }
+  #profile-page .id-card { padding: 20px 24px; }
+  #profile-page .avatar-container { width: 96px; height: 96px; flex-shrink: 0; }
+  #profile-page .user-name { font-size: 1.5rem; }
+  #profile-page .divider { margin: 16px 0; flex-shrink: 0; }
+  #profile-page .contact-links { gap: 2px; }
+  #profile-page .contact-row { padding: 7px 12px; }
+  #profile-page .stats-grid { margin: 16px 0; }
+  #profile-page .stat-cell { padding: 10px; }
+  #profile-page .resume-btn { padding: 12px; flex-shrink: 0; }
+}
+
+/* Narrower screens: a single column, in reading order */
+@media (max-width: 1200px) {
+  #profile-page .content-area { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  #profile-page .full-width,
+  #profile-page .span-2 { grid-column: 1 / -1; }
+  #profile-page .col-stack { display: contents; }
+  #profile-page .col-stack > .content-card:last-child { flex: none; }
+  #profile-page .order-exp { order: 1; }
+  #profile-page .order-edu { order: 2; }
+  #profile-page .order-ski { order: 3; }
+  #profile-page .order-hob { order: 4; }
+  #profile-page .order-world { order: 5; }
 }

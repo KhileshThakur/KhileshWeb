@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import * as Icons from "lucide-react";
 
+import ConfirmDialog from "../../components/ui/ConfirmDialog";
+import useToast from "../../hooks/useToast";
 import WordPad from "../../components/WordPad/WordPad";
 import { TOKEN_KEY } from "../../api/client";
 import { SCHEMAS } from "./schemas";
@@ -95,6 +97,8 @@ const ResourceManager = ({ schemaKey }) => {
   const schema = SCHEMAS[schemaKey];
   const queryKey = ["admin", schemaKey];
   const queryClient = useQueryClient();
+  const toast = useToast();
+  const [pendingDelete, setPendingDelete] = useState(null);
   const [editingItem, setEditingItem] = useState(null);
   const [search, setSearch] = useState("");
 
@@ -106,18 +110,22 @@ const ResourceManager = ({ schemaKey }) => {
   const items = schema.isSingleton ? [] : raw || [];
   const visible = items.filter((i) => JSON.stringify(i).toLowerCase().includes(search.toLowerCase()));
 
-  const deleteMut = useMutation({ mutationFn: (id) => schema.apiResource.delete(id), onSuccess: refresh });
+  const deleteMut = useMutation({
+    mutationFn: (id) => schema.apiResource.delete(id),
+    onSuccess: () => { refresh(); setPendingDelete(null); toast.success("Deleted"); },
+    onError: (err) => { setPendingDelete(null); toast.error(`Delete failed: ${err.message}`); },
+  });
 
   const saveMut = useMutation({
     mutationFn: (data) =>
       schema.isSingleton ? schema.apiResource.update(data)
         : data._id ? schema.apiResource.update(data._id, data)
         : schema.apiResource.create(data),
-    onSuccess: () => { refresh(); setEditingItem(null); },
+    onSuccess: () => { refresh(); setEditingItem(null); toast.success("Saved successfully"); },
+    onError: (err) => toast.error(`Save failed: ${err.message}`),
   });
 
   const closeModal = () => { saveMut.reset(); setEditingItem(null); };
-  const confirmDelete = (item) => window.confirm(`Delete this ${schema.title.toLowerCase()} entry?`) && deleteMut.mutate(item._id);
 
   return (
     <div className="manager-container">
@@ -145,12 +153,20 @@ const ResourceManager = ({ schemaKey }) => {
         <div className="content-viewport">
           {schema.isSingleton
             ? <ProfilePreview data={singleton} onEdit={() => setEditingItem(singleton || {})} />
-            : <DataTable schema={schema} items={visible} onEdit={setEditingItem} onDelete={confirmDelete} />}
+            : <DataTable schema={schema} items={visible} onEdit={setEditingItem} onDelete={setPendingDelete} />}
         </div>
       )}
-      {deleteMut.error && <div className="error-state">Delete failed: {deleteMut.error.message}</div>}
 
       <AnimatePresence>
+        {pendingDelete && (
+          <ConfirmDialog
+            title="Delete this entry?"
+            message={`This ${schema.title.toLowerCase()} entry will be permanently removed.`}
+            busy={deleteMut.isPending}
+            onConfirm={() => deleteMut.mutate(pendingDelete._id)}
+            onCancel={() => setPendingDelete(null)}
+          />
+        )}
         {editingItem && (
           <EditModal
             schema={schema}

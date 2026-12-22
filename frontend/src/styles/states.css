@@ -20,3 +20,17 @@
 .animate-spin { animation: spin 1s linear infinite; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Skeleton loader ---------- */
+.loading-state { flex-direction: column; align-items: stretch; gap: 1rem; justify-content: flex-start; }
+.skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; width: 100%; }
+.skeleton {
+  height: 150px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--border, #1f1f1f) 0%, rgba(255, 255, 255, 0.08) 50%, var(--border, #1f1f1f) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.loading-label { text-align: center; font-size: 0.75rem; opacity: 0.7; }
+
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }

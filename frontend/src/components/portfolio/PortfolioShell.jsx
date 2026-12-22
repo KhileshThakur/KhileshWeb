@@ -1,10 +1,13 @@
-import { Fragment, useState } from "react";
-import { Link } from "react-router-dom";
+import { Fragment, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
+import { OPEN_PALETTE_EVENT } from "../ui/CommandPalette";
 
 import "../../styles/themes.css";
 import "../../styles/shell.css";
+
+const isMac = typeof navigator !== "undefined" && /Mac/i.test(navigator.platform);
 
 /** Small colored dots for the top-right corner of the top bar. */
 export const StatusDots = ({ colors }) => (
@@ -29,13 +32,31 @@ export const StatusDots = ({ colors }) => (
 export default function PortfolioShell({
   theme, crumbs, sidebarTitle, tabs, footer, topRight, onTabChange, children,
 }) {
-  const [activeId, setActiveId] = useState(tabs[0].id);
-  const active = tabs.find((t) => t.id === activeId) ?? tabs[0];
+  // The active tab lives in the URL hash (/developer#skills) so tabs are linkable.
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+  const active = tabs.find((t) => t.id === hash.slice(1)) ?? tabs[0];
 
   const select = (id) => {
-    setActiveId(id);
+    navigate({ hash: id }, { replace: true });
     onTabChange?.(id);
   };
+
+  // Number keys 1-9 jump to a tab (ignored while typing)
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+      const tab = tabs[Number(e.key) - 1];
+      if (tab) select(tab.id);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const pageName = crumbs[crumbs.length - 1];
+  useEffect(() => {
+    document.title = `${pageName} · ${active.label} | Khilesh T.`;
+  }, [pageName, active.label]);
 
   return (
     <div className={`portfolio theme-${theme}`}>
@@ -51,7 +72,12 @@ export default function PortfolioShell({
               {crumbs.map((crumb) => <Fragment key={crumb}>{crumb} <span>/</span> </Fragment>)}
               {active.id}
             </div>
-            {topRight && <div className="top-bar-extra">{topRight}</div>}
+            <div className="top-bar-extra">
+              <button className="palette-btn" onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))} aria-label="Open command palette">
+                <Search size={14} /> <span>Search</span> <kbd>{isMac ? "⌘K" : "Ctrl K"}</kbd>
+              </button>
+              {topRight}
+            </div>
           </header>
 
           <div className="viewport">
@@ -73,7 +99,7 @@ export default function PortfolioShell({
         <aside className="sidebar">
           <h3 className="sidebar-title">{sidebarTitle}</h3>
 
-          {tabs.map(({ id, label, sub, icon: Icon, mobileIcon: MobileIcon = Icon }) => (
+          {tabs.map(({ id, label, sub, icon: Icon, mobileIcon: MobileIcon = Icon }, i) => (
             <div
               key={id}
               role="button"
@@ -82,6 +108,7 @@ export default function PortfolioShell({
               onClick={() => select(id)}
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && select(id)}
             >
+              <kbd className="nav-key">{i + 1}</kbd>
               <Icon size={40} className="nav-icon-bg" />
               <MobileIcon size={24} className="nav-icon-mobile" />
               <span className="nav-label">{label}</span>
