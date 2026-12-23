@@ -822,3 +822,6 @@
   #profile-page .order-hob { order: 4; }
   #profile-page .order-world { order: 5; }
 }
+
+#profile-page .sidebar .header-tools { margin: 0; }
+#profile-page .sidebar .header-tools button { flex: 1; padding: 7px 6px; }

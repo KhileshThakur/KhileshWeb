@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import * as LucideIcons from 'lucide-react';
 
 import useProfile from "../../hooks/useProfile";
+import ToolButtons from "../../components/system/ToolButtons";
 import NamedIcon from "../../components/ui/NamedIcon";
 
 import './profile.css';
@@ -48,6 +49,7 @@ const ProfilePage = () => {
             <LucideIcons.ArrowLeft size={20} />
             <span>Back to Hub</span>
           </Link>
+          <ToolButtons />
 
           <motion.div
             className="id-card"

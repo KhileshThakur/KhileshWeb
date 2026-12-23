@@ -1,6 +1,10 @@
-import { useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Battery, Wifi, Lock, Cloud } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+import { ChevronDown } from "lucide-react";
+import useProfile from "../../hooks/useProfile";
+import NameField from "./NameField";
+import MergeGraph from "./MergeGraph";
+import RoleLine from "./RoleLine";
+import Dock from "./Dock";
 
 export const DecryptText = ({ text, className }) => {
   const [displayText, setDisplayText] = useState(text);
@@ -27,64 +31,59 @@ export const DecryptText = ({ text, className }) => {
   );
 };
 
-export const Clock = () => {
-  const [time, setTime] = useState(new Date());
-  useEffect(() => {
-    const t = setInterval(() => setTime(new Date()), 1000);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <div className="clock-container">
-      <h1 className="clock-time">
-        {time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}
-      </h1>
-      <p className="clock-date font-mono uppercase">
-        {time.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}
-      </p>
-      <p className="clock-date font-mono uppercase">WORKSTATION</p>
-    </div>
-  );
-};
+const unlock = () => document.querySelector(".dashboard-container")?.scrollIntoView({ behavior: "smooth" });
+
+const FX = ["life", "gravity", "vortex"];
 
 const LockScreen = () => {
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 800], [0, -1000]);
-  const opacity = useTransform(scrollY, [0, 600], [1, 0]);
-  const scale = useTransform(scrollY, [0, 600], [1, 0.9]);
-  const blur = useTransform(scrollY, [0, 600], ["0px", "10px"]);
+  const [role, setRole] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const profile = useProfile().data?.data;
+  const header = profile?.header;
+  const name = (header?.name || "Khilesh Thakur").replace(/\.$/, "");
+  const [message, setMessage] = useState({ text: "", ms: 0 });
+  const say = useCallback((text, ms = 2500) => setMessage({ text, ms }), []);
+
+  useEffect(() => {
+    if (!message.text) return;
+    const id = setTimeout(() => setMessage({ text: "", ms: 0 }), message.ms);
+    return () => clearTimeout(id);
+  }, [message]);
+
+  useEffect(() => {
+    let typed = "", last = 0;
+    const onKey = (e) => {
+      if (window.scrollY > 50 || e.target !== document.body || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "Enter") {
+        const command = typed.trim().toLowerCase();
+        typed = "";
+        if (!FX.includes(command)) return unlock();
+        say("");
+        return window.dispatchEvent(new CustomEvent("name-fx", { detail: command }));
+      }
+      if (!/^[a-z0-9 !?]$/i.test(e.key)) return;
+      if (e.timeStamp - last > 2000) typed = "";
+      if (e.key === " " && !typed) return;
+      e.preventDefault();
+      last = e.timeStamp;
+      typed = (typed + e.key).slice(-14);
+      say(typed.toUpperCase());
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [say]);
 
   return (
-    <motion.div
-      style={{ y, opacity, scale, filter: `blur(${blur})` }}
-      className="lock-screen z-50"
-    >
-      <div className="lock-header font-mono uppercase">
-        <div className="flex items-center gap-2"><Lock size={14} /> System Locked</div>
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1"><Cloud size={14} /> 72°F</div>
-          <Wifi size={14} />
-          <Battery size={14} />
-        </div>
+    <div className="lock-screen boot">
+      <div className="boot-frame">
+        <h1 className="sr-name">{name}</h1>
+        <NameField word={message.text.trim() || name.toUpperCase()} color="#1dcd9f" />
+        <RoleLine role={role} />
+        <MergeGraph onRole={setRole} />
+        <Dock paused={paused} onPause={setPaused} />
+        <button className="boot-down" onClick={unlock} aria-label="Enter workstation" title="Enter workstation"><ChevronDown size={22} /></button>
       </div>
-
-      <div className="relative w-full flex justify-center">
-        <Clock />
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] opacity-[0.05] pointer-events-none"
-          style={{ backgroundColor: '#1DCD9F', filter: 'blur(120px)', borderRadius: '9999px' }}
-        />
-      </div>
-
-      <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        className="flex flex-col items-center gap-2 cursor-pointer"
-        onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
-      >
-        <div className="swipe-line" />
-        <p className="swipe-text font-mono uppercase animate-pulse">Click to Unlock</p>
-      </motion.div>
-    </motion.div>
+    </div>
   );
 };
 

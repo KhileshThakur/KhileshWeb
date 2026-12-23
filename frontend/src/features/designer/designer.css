@@ -52,171 +52,29 @@
     padding-bottom: 4rem;
 }
 .theme-designer .gallery-item {
-    position: relative;
-    border-radius: 12px;
     overflow: hidden;
-    background: #0a0a0a;
+    background: #0d0912;
     border: 1px solid var(--border);
-    cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    height: 320px;
+    border-radius: 12px;
+    transition: border-color 0.3s;
 }
-.theme-designer .gallery-item:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
-    box-shadow: 0 10px 30px -5px rgba(192, 132, 252, 0.2);
-    z-index: 5;
-}
-.theme-designer .gallery-img-wrapper {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-.theme-designer .gallery-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s;
-    opacity: 0.8;
-}
-.theme-designer .gallery-item:hover .gallery-img {
-    transform: scale(1.1);
-    opacity: 1;
-}
-.theme-designer .gallery-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(to top,
-            #0a0a0a 10%,
-            rgba(10, 10, 10, 0.95) 50%,
-            transparent);
-    padding: 1.5rem;
-    transform: translateY(60%);
-    transition: transform 0.3s;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-.theme-designer .gallery-item:hover .gallery-overlay {
-    transform: translateY(0);
-}
-.theme-designer .gallery-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: white;
-    margin: 0;
-}
-.theme-designer .gallery-tag {
-    font-size: 0.75rem;
-    color: var(--accent);
-    font-family: "JetBrains Mono", monospace;
-}
-.theme-designer .gallery-link {
-    margin-top: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--accent);
-    color: #000;
-    border: none;
-    padding: 0.6rem 1rem;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    cursor: pointer;
-    justify-content: center;
-    opacity: 0;
-    transition: opacity 0.3s 0.1s;
-}
-.theme-designer .gallery-item:hover .gallery-link {
-    opacity: 1;
-}
-.theme-designer .tools-container {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    align-items: center;
-    padding-top: 1rem;
-    padding-bottom: 3rem;
-}
-.theme-designer .tools-shelf {
-    display: flex;
-    gap: 2rem;
-    padding: 3rem;
-    background: linear-gradient(180deg,
-            rgba(255, 255, 255, 0.03) 0%,
-            rgba(255, 255, 255, 0.01) 100%);
-    border-radius: 24px;
-    border: 1px solid var(--border);
-    flex-wrap: wrap;
-    justify-content: center;
-    position: relative;
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
-    width: 100%;
-    max-width: 800px;
-}
-.theme-designer .tools-shelf::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 24px;
-    padding: 1px;
-    background: linear-gradient(180deg,
-            rgba(255, 255, 255, 0.1),
-            transparent);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    pointer-events: none;
-}
-.theme-designer .tool-icon-wrapper {
-    width: 90px;
-    height: 90px;
-    background: #120a1a;
-    border-radius: 22px;
-    border: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    position: relative;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    z-index: 1;
-}
-.theme-designer .tool-icon-wrapper:hover {
-    transform: translateY(-15px) scale(1.15);
-    border-color: var(--accent);
-    background: #1e152a;
-    box-shadow: 0 15px 30px rgba(192, 132, 252, 0.2);
-    z-index: 10;
-}
-.theme-designer .tool-icon {
-    color: var(--accent);
-    margin-bottom: 5px;
-    filter: drop-shadow(0 0 5px rgba(192, 132, 252, 0.5));
-}
-.theme-designer .tool-tooltip {
-    position: absolute;
-    bottom: -40px;
-    background: var(--accent);
-    color: #000;
-    padding: 0.25rem 0.75rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: all 0.2s;
-    pointer-events: none;
-    white-space: nowrap;
-}
-.theme-designer .tool-icon-wrapper:hover .tool-tooltip {
-    opacity: 1;
-    transform: translateY(0);
-}
+.theme-designer .gallery-item:hover { border-color: var(--accent); }
+.theme-designer .gallery-img-wrapper { aspect-ratio: 4 / 3; overflow: hidden; }
+.theme-designer .gallery-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.theme-designer .gallery-item:hover .gallery-img { transform: scale(1.05); }
+.theme-designer .gallery-caption { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.9rem 1rem; }
+.theme-designer .gallery-title { margin: 0; font-size: 1rem; color: #fff; }
+.theme-designer .gallery-tag { margin: 0.2rem 0 0; font-size: 0.75rem; color: var(--text-muted); }
+.theme-designer .gallery-link { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; color: var(--accent); border: 1px solid var(--border); border-radius: 8px; }
+.theme-designer .gallery-link:hover { color: #000; background: var(--accent); }
+
+/* Tools: plain square tiles */
+.theme-designer .tool-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; margin: 0; padding: 0 0 3rem; list-style: none; }
+.theme-designer .tool-tiles li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; aspect-ratio: 1; padding: 0.75rem; text-align: center; overflow-wrap: anywhere; color: var(--accent); background: #0f0a15; border: 1px solid var(--border); border-radius: 12px; transition: border-color 0.2s; }
+.theme-designer .tool-tiles li:hover { border-color: var(--accent); }
+.theme-designer .tool-tiles b { font-size: 0.95rem; color: #fff; }
+.theme-designer .tool-tiles span { font-size: 0.75rem; color: var(--text-muted); }
+
 .theme-designer .studio-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -314,10 +172,6 @@
   .theme-designer .studio-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
-}
-.theme-designer .tools-shelf {
-    padding: 1.5rem;
-    gap: 1rem;
 }
 
 }

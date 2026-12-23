@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Search } from "lucide-react";
 import { OPEN_PALETTE_EVENT } from "../ui/CommandPalette";
+import ToolButtons from "../system/ToolButtons";
 
 import "../../styles/themes.css";
 import "../../styles/shell.css";
@@ -76,6 +77,7 @@ export default function PortfolioShell({
               <button className="palette-btn" onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))} aria-label="Open command palette">
                 <Search size={14} /> <span>Search</span> <kbd>{isMac ? "⌘K" : "Ctrl K"}</kbd>
               </button>
+              <ToolButtons compact />
               {topRight}
             </div>
           </header>

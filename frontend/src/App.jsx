@@ -1,7 +1,8 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CommandPalette from "./components/ui/CommandPalette";
+import SystemTools from "./components/system/SystemTools";
 
 // Every page is its own chunk, so visitors never download the admin dashboard.
 const HomePage = lazy(() => import("./features/home/HomePage"));
@@ -15,6 +16,10 @@ const NotFound = lazy(() => import("./features/NotFound"));
 const AdminDashboard = lazy(() => import("./features/admin/AdminDashboard"));
 
 export default function App() {
+  // Terminal and Control Center work everywhere except the admin area
+  const { pathname } = useLocation();
+  const publicPage = !/^\/(admin|login)/.test(pathname);
+
   return (
     <Suspense fallback={null}>
       <Routes>
@@ -29,6 +34,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <CommandPalette />
+      {publicPage && <SystemTools />}
     </Suspense>
   );
 }

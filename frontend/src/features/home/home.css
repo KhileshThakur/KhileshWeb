@@ -505,3 +505,57 @@
 .hud-corners::after { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
 .bento-card:hover .spotlight { opacity: 1; }
 .bento-card:hover .hud-corners { opacity: 1; inset: 8px; }
+
+/* Boot-style landing screen */
+.lock-screen.boot { position: relative; min-height: 100vh; min-height: 100svh; justify-content: flex-start; align-items: center; gap: 10px; padding: 20px 20px 24px; z-index: 50; backdrop-filter: none; border: 0; box-shadow: none; background: radial-gradient(ellipse at top, #071510, #030303 70%); }
+.lock-screen.boot ~ .dashboard-container { padding-top: 3rem; }
+.name-field { display: block; flex-shrink: 0; width: 100%; height: clamp(130px, 24svh, 230px); touch-action: pan-y; cursor: crosshair; }
+.sr-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.boot-down { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; color: var(--accent); background: none; border: 1px solid #1d4a3b; border-radius: 50%; cursor: pointer; }
+.boot-down:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(29, 205, 159, 0.5); }
+.lock-screen.boot { height: 100vh; height: 100svh; min-height: 520px; padding: 14px; background: #020303; }
+.boot-frame { position: relative; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; padding-top: 14px; overflow: hidden; border: 1px solid #1d4a3b; border-radius: 20px; background: radial-gradient(ellipse at 50% 100%, #0a2a1f, #040807 65%); }
+.boot-frame .name-field { height: 34%; }
+.boot-frame .boot-down { position: absolute; bottom: 16px; background: #04100c; }
+
+/* The dive: the frame stays put while scrolling dives into the dashboard */
+.lock-screen.boot { height: 220vh; height: 220svh; z-index: 1; overflow: visible; }
+.boot-frame { position: sticky; top: 14px; flex-shrink: 0; height: calc(100vh - 28px); height: calc(100svh - 28px); min-height: 490px; }
+.boot-frame .name-field { position: absolute; inset: 0; width: 100%; height: 100%; }
+.boot-frame .boot-down { z-index: 2; }
+.boot-frame .name-field { z-index: 1; }
+.lock-screen.boot ~ .dashboard-container { margin-top: -35svh; padding-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .lock-screen.boot { height: 100svh; }
+    .lock-screen.boot ~ .dashboard-container { margin-top: 0; padding-top: 3rem; }
+}
+.boot-frame .boot-down, .boot-frame { transition: opacity 0.3s, visibility 0.3s, border-color 0.3s; }
+.boot-frame.arrived { border-color: transparent; }
+.boot-frame.arrived .boot-down { opacity: 0; visibility: hidden; }
+
+/* Role, git history and widget dock under the name */
+.role { position: absolute; top: 36%; left: 0; z-index: 2; width: 100%; text-align: center; pointer-events: none; }
+.role p { margin: 0; }
+.role-cmd { font-size: 0.75rem; color: var(--text-gray); }
+.role-cmd b { color: var(--accent); }
+.role-cmd i { display: inline-block; width: 7px; height: 1em; margin-left: 3px; vertical-align: text-bottom; background: var(--c); animation: caret 1s steps(2) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.role-word { margin-top: 6px !important; font-size: clamp(1.2rem, 2.4vw, 1.7rem); font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--c); }
+@keyframes caret { 50% { opacity: 0; } }
+.merge-graph { position: absolute; left: 0; top: calc(36% + 96px); z-index: 2; width: 100%; height: calc(64% - 96px - 128px); min-height: 90px; }
+.dock { position: absolute; bottom: 72px; left: 50%; translate: -50% 0; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: max-content; max-width: calc(100% - 16px); font-size: 0.8rem; }
+.dock button, .dock-up { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; min-width: 36px; padding: 0 9px; font: inherit; color: var(--accent); background: rgba(4, 12, 10, 0.9); border: 1px solid #1d4a3b; border-radius: 8px; }
+.dock button:hover { border-color: var(--accent); box-shadow: 0 0 14px rgba(29, 205, 159, 0.4); }
+.dock .dock-clock { min-width: 13ch; color: #fff; }
+.dock-group { display: flex; gap: 4px; }
+.dock b { color: #facc15; }
+.dock [data-tip]:hover::after, .dock [data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; z-index: 5; padding: 3px 8px; font-size: 0.68rem; white-space: nowrap; color: #04120d; background: var(--accent); border-radius: 4px; pointer-events: none; }
+.bits { display: flex; flex-direction: column; gap: 2px; }
+.bits > span { display: flex; gap: 3px; }
+.bits i { width: 6px; height: 6px; background: #12261f; }
+.bits i.on { background: var(--accent); }
+.boot-frame .role, .boot-frame .dock { transition: opacity 0.3s, visibility 0.3s; }
+.boot-frame.arrived .role, .boot-frame.arrived .dock { opacity: 0; visibility: hidden; }
+@media (max-width: 700px) {
+    .merge-graph { height: calc(64% - 96px - 172px); }
+}

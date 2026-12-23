@@ -46,20 +46,18 @@ export const GalleryView = () => {
               className="gallery-item"
             >
               <div className="gallery-img-wrapper">
-                <img src={item.image} alt={item.title} className="gallery-img" />
-                <div className="gallery-overlay">
-                  <div>
-                    <div className="gallery-title">{item.title}</div>
-                    <div className="gallery-tag">
-                      {Array.isArray(item.tags) ? item.tags.join(" • ") : item.tags}
-                    </div>
-                  </div>
-                  {item.link && (
-                    <a href={item.link} target="_blank" rel="noopener noreferrer" className="gallery-link">
-                      <LucideIcons.ExternalLink size={14} /> View Project
-                    </a>
-                  )}
+                <img src={item.image} alt={item.title} className="gallery-img" loading="lazy" />
+              </div>
+              <div className="gallery-caption">
+                <div>
+                  <h3 className="gallery-title">{item.title}</h3>
+                  <p className="gallery-tag">{[item.category, ...[item.tags].flat().filter(Boolean)].join(", ")}</p>
                 </div>
+                {item.link && item.link !== "#" && (
+                  <a href={item.link} target="_blank" rel="noopener noreferrer" className="gallery-link" aria-label={`View ${item.title}`} title="View project">
+                    <LucideIcons.ExternalLink size={16} />
+                  </a>
+                )}
               </div>
             </motion.div>
           ))}

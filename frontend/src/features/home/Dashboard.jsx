@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Code2, Palette, Terminal, Zap, Github, Linkedin, Mail, LayoutDashboard, Share2, MapPin, Play } from "lucide-react";
 
 import useProfile from "../../hooks/useProfile";
-import useSound from "../../hooks/useSound";
 import ProfileImg from "../../assets/Profile.png";
 import { BentoCard, MenuItem } from "./BentoCard";
+import ToolButtons from "../../components/system/ToolButtons";
 
 const GREEN = "#1DCD9F";
 const GOLD = "#dcb313";
@@ -52,7 +52,7 @@ const SECTION_CARDS = [
   { to: "/developer", title: "Developer", icon: Code2, sub: "Work • Skills • Services", color: GREEN, delay: 0.2, Preview: CodeBars },
   { to: "/designer", title: "Designer", icon: Palette, sub: "Gallery • Tools • Studio", color: "#C084FC", delay: 0.3, Preview: Palette4 },
   { to: "/blogger", title: "Blogger", icon: Terminal, sub: "Articles • Roadmaps • Snippets", color: "#F472B6", delay: 0.4, Preview: Terminal3 },
-  { to: "/creator", title: "Creator", icon: Zap, sub: "Sketches • Writtings • Vision", color: "#22d3ee", delay: 0.5, Preview: PlayButton },
+  { to: "/creator", title: "Creator", icon: Zap, sub: "Sketches • Writings • Vision", color: "#22d3ee", delay: 0.5, Preview: PlayButton },
 ];
 
 const LINK_CARDS = [
@@ -79,14 +79,11 @@ const Header = ({ header }) => (
       <h2 className="main-title uppercase tracking-tighter text-white">Work<span>Station</span></h2>
     </div>
     <div className="header-meta">
+      <ToolButtons />
       <div className="location-tag">
         <MapPin size={12} color={GREEN} />
-        <span className="font-mono uppercase">37.7749° N, 122.4194° W</span>
+        <span className="font-mono uppercase">12.8452° N, 77.6422° E</span>
       </div>
-      <p className="font-mono text-xs uppercase tracking-widest text-right" style={{ color: "var(--text-gray)" }}>
-        {header.name || "Khilesh T."} // V 4.5 <br />
-        {header.role || "Architecture & Design"}
-      </p>
     </div>
   </div>
 );
@@ -205,7 +202,6 @@ const Footer = ({ name }) => (
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { play: playClick } = useSound("/tech-click.mp3", 0.3);
   const { data } = useProfile();
   const profile = data?.data;
 
@@ -214,17 +210,17 @@ export default function Dashboard() {
       <Header header={profile?.header || {}} />
 
       <div className="bento-grid">
-        <ProfileCard profile={profile} onOpen={() => navigate("/profile")} onSelect={playClick} />
+        <ProfileCard profile={profile} onOpen={() => navigate("/profile")} />
 
         {SECTION_CARDS.map(({ to, title, icon, sub, color, delay, Preview }) => (
-          <BentoCard key={to} onClick={() => navigate(to)} onSelect={playClick} color={color} delay={delay} className="col-span-2 row-span-1">
+          <BentoCard key={to} onClick={() => navigate(to)} color={color} delay={delay} className="col-span-2 row-span-1">
             <MenuItem title={title} icon={icon} sub={sub} color={color}><Preview /></MenuItem>
           </BentoCard>
         ))}
 
-        {LINK_CARDS.map((card) => <LinkCard key={card.label} {...card} onSelect={playClick} />)}
+        {LINK_CARDS.map((card) => <LinkCard key={card.label} {...card} />)}
 
-        <AdminCard onOpen={() => navigate("/admin")} onSelect={playClick} />
+        <AdminCard onOpen={() => navigate("/admin")} />
       </div>
 
       <Footer name={profile?.header?.name} />

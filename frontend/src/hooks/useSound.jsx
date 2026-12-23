@@ -33,10 +33,15 @@ const getPlayer = (src) => {
   return players.get(src);
 };
 
+// Visitor's sound preference, remembered in the browser
+export const isMuted = () => localStorage.getItem("muted") === "1";
+export const setMuted = (value) => localStorage.setItem("muted", value ? "1" : "0");
+
 const useSound = (src, volume = 0.15) => {
   useEffect(() => { getPlayer(src); }, [src]); // warm the cache
 
   const play = useCallback(() => {
+    if (isMuted()) return;
     const player = getPlayer(src);
     const now = performance.now();
     if (now - player.last < MIN_GAP_MS) return;
